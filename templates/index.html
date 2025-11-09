@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riesgo Crediticio - Predicción</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="container">
+
+<h1>Predicción de Riesgo Crediticio</h1>
+
+<div id="loading" style="display:none;">
+    <div class="loader"></div>
+    <p>Prediciendo riesgo...</p>
+</div>
+
+<form id="clienteForm">
+    <label>Edad:</label><br>
+    <input type="number" name="edad" id="edad" required><br>
+
+    <label>Ingresos Anuales:</label><br>
+    <input type="number" name="ingresos_anuales" id="ingresos" step="0.01" required><br>
+
+    <label>Deuda Actual:</label><br>
+    <input type="number" name="deuda_actual" id="deuda" step="0.01" required><br>
+
+    <label>Historial de Impagos:</label><br>
+    <input type="number" name="historial_impagos" id="impagos" required><br>
+
+    <label>Tipo de Empleo:</label><br>
+    <select name="tipo_empleo" id="empleo" required>
+        <option value="Indefinido">Indefinido</option>
+        <option value="Temporal">Temporal</option>
+        <option value="Autónomo">Autónomo</option>
+        <option value="Desempleado">Desempleado</option>
+    </select><br>
+
+    <label>Estado Civil:</label><br>
+    <select name="estado_civil" id="civil" required>
+        <option value="Soltero">Soltero</option>
+        <option value="Casado">Casado</option>
+        <option value="Divorciado">Divorciado</option>
+        <option value="Viudo">Viudo</option>
+    </select><br>
+
+    <label>Vivienda:</label><br>
+    <select name="vivienda" id="vivienda" required>
+        <option value="Propia">Propia</option>
+        <option value="Alquilada">Alquilada</option>
+        <option value="Familiar">Familiar</option>
+        <option value="Otra">Otra</option>
+    </select><br><br>
+
+    <button type="submit">Predecir Riesgo</button>
+</form>
+<div id="resultado" style="display:none;">
+    <h2>Predicción del cliente:</h2>
+    <div id="textoRiesgo"></div>
+    <canvas id="graficoRiesgo" width="300" height="300"></canvas>
+    <button id="volverFormulario" type="button">Volver al formulario</button>
+
+</div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+</html>
